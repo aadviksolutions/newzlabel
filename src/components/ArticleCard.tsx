@@ -114,7 +114,7 @@ export function ArticleCard({
   if (variant === "wire") {
     const wireTime = formatWireClock(article.published_at);
     return (
-      <article className="group py-3 border-b border-white/15 last:border-b-0">
+      <article className="group py-3 border-b border-white/15">
         <Link href={href} prefetch={false} className="block space-y-1">
           <div className="text-[10px] font-bold uppercase tracking-[0.8px] text-[#FFD6D9]">
             {wireTime ? `${wireTime}  /  ` : ""}

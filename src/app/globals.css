@@ -160,6 +160,49 @@ body {
   }
 }
 
+/* Smooth Seamless Bottom-to-Top THE NEWS WIRE Vertical Scroll */
+@keyframes nl-wire-vertical-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.nl-wire-scroll-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  contain: layout style;
+}
+
+.nl-wire-scroll-track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: nl-wire-vertical-scroll var(--nl-wire-duration, 26s) linear infinite;
+}
+
+.nl-wire-scroll-wrapper:hover .nl-wire-scroll-track,
+.nl-wire-scroll-wrapper:focus-within .nl-wire-scroll-track,
+.nl-wire-scroll-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-wire-scroll-wrapper {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .nl-wire-scroll-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 .nl-ticker-wrapper {
   overflow: hidden;
   position: relative;

@@ -189,7 +189,11 @@ export default async function BilingualHomepage({
   });
   const secondaryStories = secondaryPool.slice(0, 2);
   const afterSecondary = secondaryPool.slice(2);
-  const wireStories = afterSecondary.slice(0, 4);
+  const wireStories = afterSecondary.slice(0, 6);
+  const wireFeedStories =
+    wireStories.length > 0
+      ? wireStories
+      : latestArticles.filter((item) => item.id !== heroPrimary?.id).slice(0, 6);
   const latestGridPool = afterSecondary.slice(4);
   const latestGridStories =
     latestGridPool.length >= 3
@@ -316,24 +320,23 @@ export default async function BilingualHomepage({
             {/* THE NEWS WIRE Right Column */}
             <div className="lg:col-span-3 flex flex-col gap-5 min-w-0">
               <aside className="flex-1 flex flex-col justify-between bg-[#120406]/92 border-t-2 border-white/80 border-x border-b border-white/12 rounded-[6px] p-4 sm:p-5">
-                <div className="text-[11px] font-black uppercase tracking-[1.7px] text-white pb-3 border-b border-white/20">
+                <div className="text-[11px] font-black uppercase tracking-[1.7px] text-white pb-3 border-b border-white/20 shrink-0">
                   {dict.home.newsWireTitle}
                 </div>
 
-                <div className="flex-1 flex flex-col justify-evenly">
-                  {(wireStories.length > 0 ? wireStories : latestArticles.slice(0, 4)).map(
-                    (item) => (
-                      <ArticleCard
-                        key={`wire-${item.id}-${item.language}`}
-                        article={item}
-                        displayLang={lang}
-                        variant="wire"
-                      />
-                    )
-                  )}
+                <div className="relative flex-1 min-h-[320px] sm:min-h-[360px] overflow-hidden my-1">
+                  <div className="absolute inset-0">
+                    <SectionNewsSlider
+                      mode="wire"
+                      items={wireFeedStories}
+                      displayLang={lang}
+                      sectionLabel={dict.home.newsWireTitle}
+                      speedPerItemSec={4.5}
+                    />
+                  </div>
                 </div>
 
-                <div className="mt-auto pt-3 border-t border-white/20">
+                <div className="mt-auto pt-3 border-t border-white/20 shrink-0">
                   <Link
                     href={`/${lang}/latest`}
                     className="inline-flex items-center text-xs font-bold text-white hover:text-[#FFE0E2] hover:underline transition-colors"

@@ -32,6 +32,11 @@ interface TrendingSliderProps extends BaseSliderProps {
   items: PublicArticleCard[];
 }
 
+interface WireSliderProps extends BaseSliderProps {
+  mode: "wire";
+  items: PublicArticleCard[];
+}
+
 interface VideosSliderProps extends BaseSliderProps {
   mode: "videos";
   items: SliderVideoItem[];
@@ -40,6 +45,7 @@ interface VideosSliderProps extends BaseSliderProps {
 export type SectionNewsSliderProps =
   | ArticlesSliderProps
   | TrendingSliderProps
+  | WireSliderProps
   | VideosSliderProps;
 
 function buildFilledSequence<T>(items: T[], minItems = 5): Array<{ item: T; originalIdx: number }> {
@@ -103,6 +109,18 @@ function renderSlidesForProps(props: SectionNewsSliderProps, copyIdx: 0 | 1): Re
     ));
   }
 
+  if (props.mode === "wire") {
+    const filled = buildFilledSequence(props.items, 6);
+    return filled.map(({ item }, slideIdx) => (
+      <ArticleCard
+        key={`${copyIdx}-${slideIdx}-wire-${item.id}-${item.language}`}
+        article={item}
+        displayLang={props.displayLang}
+        variant="wire"
+      />
+    ));
+  }
+
   const filled = buildFilledSequence(props.items, 5);
   return filled.map(({ item }, slideIdx) => (
     <div key={`${copyIdx}-${slideIdx}-${item.id}`} className={SLIDE_SLOT_CLASS}>
@@ -140,17 +158,23 @@ function renderSlidesForProps(props: SectionNewsSliderProps, copyIdx: 0 | 1): Re
 export function SectionNewsSlider(props: SectionNewsSliderProps) {
   if (props.items.length === 0) return null;
 
-  const minCount = props.mode === "trending" ? 6 : 5;
+  const isVertical = props.mode === "wire";
+  const minCount = props.mode === "trending" || isVertical ? 6 : 5;
   const repeatTimes = Math.ceil(minCount / props.items.length);
   const actualCount = props.items.length * repeatTimes;
-  const durationSec = Math.max(26, Math.round(actualCount * (props.speedPerItemSec ?? 6.2)));
+  const defaultSpeed = isVertical ? 4.4 : 6.2;
+  const durationSec = Math.max(22, Math.round(actualCount * (props.speedPerItemSec ?? defaultSpeed)));
 
   return (
-    <SmoothSlideTrack durationSec={durationSec} sectionLabel={props.sectionLabel}>
+    <SmoothSlideTrack
+      durationSec={durationSec}
+      sectionLabel={props.sectionLabel}
+      direction={isVertical ? "btt" : "rtl"}
+    >
       {([0, 1] as const).map((copyIdx) => (
         <div
           key={`track-copy-${copyIdx}`}
-          className="flex items-stretch"
+          className={isVertical ? "flex flex-col" : "flex items-stretch"}
           aria-hidden={copyIdx === 1 ? true : undefined}
           inert={copyIdx === 1}
         >
