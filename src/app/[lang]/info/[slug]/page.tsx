@@ -45,7 +45,7 @@ export default async function StaticInfoPage({
   return (
     <PortalShell lang={lang}>
       <div className="max-w-4xl mx-auto px-4 py-10">
-        <div className="bg-[#080808]/75 backdrop-blur-md border border-white/15 p-6 sm:p-10 rounded-[4px]">
+        <div className="bg-[#0c0405]/94 border border-white/12 p-6 sm:p-10 rounded-[6px]">
           <div className="border-b-2 border-white/25 pb-4 mb-6">
             <div className="text-xs font-black uppercase tracking-widest text-[#FF2525]">
               NEWZ LABEL

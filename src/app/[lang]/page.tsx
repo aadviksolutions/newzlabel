@@ -128,10 +128,10 @@ export default async function BilingualHomepage({
     sidebarAd,
   ] = await Promise.all([
     getHomepageSectionsConfig(),
-    getPublishedArticles({ lang, strictLanguageOnly: true, limit: 18 }),
+    getPublishedArticles({ lang, strictLanguageOnly: true, limit: 16 }),
     getPublishedArticles({ lang, strictLanguageOnly: true, onlyLead: true, limit: 4 }),
-    getPublishedArticles({ lang, strictLanguageOnly: true, onlyTrending: true, limit: 6 }),
-    getPublishedVideos(6),
+    getPublishedArticles({ lang, strictLanguageOnly: true, onlyTrending: true, limit: 5 }),
+    getPublishedVideos(4),
     getActiveAdForPlacement("homepage_top"),
     getActiveAdForPlacement("homepage_between"),
     getActiveAdForPlacement("sidebar"),
@@ -171,7 +171,7 @@ export default async function BilingualHomepage({
           lang,
           strictLanguageOnly: true,
           categorySlug: sec.category_slug,
-          limit: Math.max(sec.max_items, 6),
+          limit: Math.min(Math.max(sec.max_items, 4), 5),
         });
         sectionArticlesMap.set(sec.section_key, items);
       }
@@ -193,10 +193,10 @@ export default async function BilingualHomepage({
   const latestGridPool = afterSecondary.slice(4);
   const latestGridStories =
     latestGridPool.length >= 3
-      ? latestGridPool.slice(0, 6)
+      ? latestGridPool.slice(0, 5)
       : latestArticles
           .filter((item) => item.id !== heroPrimary?.id)
-          .slice(0, 6);
+          .slice(0, 5);
 
   const topSliderStories = (() => {
     const seen = new Set<string>(heroPrimary ? [heroPrimary.id] : []);
@@ -205,7 +205,7 @@ export default async function BilingualHomepage({
       seen.add(item.id);
       return true;
     });
-    return (picked.length > 0 ? picked : latestArticles).slice(0, 8);
+    return (picked.length > 0 ? picked : latestArticles).slice(0, 5);
   })();
 
   const leadSectionCfg = sectionsConfig.find((s) => s.section_type === "lead");
@@ -234,7 +234,7 @@ export default async function BilingualHomepage({
       {/* Honest Empty-Edition Notice when 0 published articles exist in selected language */}
       {latestArticles.length === 0 && (
         <div className="max-w-7xl mx-auto px-4 py-8">
-          <section className="border-2 border-white/30 bg-black/35 backdrop-blur-xs p-6 sm:p-8 rounded-[3px] text-white">
+          <section className="border-2 border-white/25 bg-[#120406]/92 p-6 sm:p-8 rounded-[6px] text-white">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
                 <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#080808] text-white text-xs font-black uppercase tracking-widest rounded-[2px]">
@@ -315,7 +315,7 @@ export default async function BilingualHomepage({
 
             {/* THE NEWS WIRE Right Column */}
             <div className="lg:col-span-3 flex flex-col gap-5 min-w-0">
-              <aside className="flex-1 flex flex-col justify-between bg-black/30 backdrop-blur-xs border-t-2 border-white/80 border-x border-b border-white/15 rounded-[4px] p-4 sm:p-5">
+              <aside className="flex-1 flex flex-col justify-between bg-[#120406]/92 border-t-2 border-white/80 border-x border-b border-white/12 rounded-[6px] p-4 sm:p-5">
                 <div className="text-[11px] font-black uppercase tracking-[1.7px] text-white pb-3 border-b border-white/20">
                   {dict.home.newsWireTitle}
                 </div>
@@ -361,7 +361,7 @@ export default async function BilingualHomepage({
 
       {/* 2. Translucent Crimson Band — Latest News Right-to-Left Slider */}
       {latestSectionCfg && latestGridStories.length > 0 && (
-        <section className="w-full bg-black/20 backdrop-blur-xs border-y border-white/15 py-8 sm:py-10">
+        <section className="nl-cv-section w-full bg-[#100305]/80 border-y border-white/12 py-7 sm:py-9">
           <div className="max-w-7xl mx-auto px-3 sm:px-4">
             <BroadsheetHeading
               title={dict.home.latestNewsHeading}
@@ -381,7 +381,7 @@ export default async function BilingualHomepage({
       )}
 
       {/* 3. Dynamic Bilingual Sections (Chhattisgarh Desk, Trending, Categories, Special Reports, Videos) */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-8 sm:py-10 space-y-10 sm:space-y-12 min-w-0">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-7 sm:py-9 space-y-8 sm:space-y-10 min-w-0">
         {sectionsConfig.map((sec) => {
           if (
             sec.section_type === "breaking" ||
@@ -396,7 +396,7 @@ export default async function BilingualHomepage({
             return (
               <section
                 key={sec.id}
-                className="bg-black/25 backdrop-blur-xs border border-white/20 p-4 sm:p-6 md:p-8 rounded-[4px]"
+                className="nl-cv-section bg-[#120406]/90 border border-white/15 p-4 sm:p-6 md:p-7 rounded-[6px]"
               >
                 <BroadsheetHeading
                   title={lang === "hi" ? sec.title_hi : sec.title_en}
@@ -440,7 +440,7 @@ export default async function BilingualHomepage({
             return (
               <section
                 key={sec.id}
-                className="bg-[#080808]/90 text-white p-4 sm:p-6 md:p-8 border-t-4 border-[#F20D18] rounded-[4px]"
+                className="nl-cv-section bg-[#0b0405] text-white p-4 sm:p-6 md:p-7 border-t-4 border-[#F20D18] rounded-[6px]"
               >
                 <BroadsheetHeading
                   title={lang === "hi" ? sec.title_hi : sec.title_en}
@@ -451,10 +451,10 @@ export default async function BilingualHomepage({
                 />
                 <SectionNewsSlider
                   mode="videos"
-                  items={videos.slice(0, Math.max(sec.max_items, 6))}
+                  items={videos.slice(0, Math.min(Math.max(sec.max_items, 4), 5))}
                   displayLang={lang}
                   sectionLabel={lang === "hi" ? sec.title_hi : sec.title_en}
-                  speedPerItemSec={6.5}
+                  speedPerItemSec={6.2}
                 />
               </section>
             );
@@ -462,7 +462,7 @@ export default async function BilingualHomepage({
 
           if (sec.section_type === "trending" && trendingArticles.length > 0) {
             return (
-              <section key={sec.id}>
+              <section key={sec.id} className="nl-cv-section">
                 <BroadsheetHeading
                   title={lang === "hi" ? sec.title_hi : sec.title_en}
                   href={`/${lang}/trending`}
@@ -471,7 +471,7 @@ export default async function BilingualHomepage({
                 />
                 <SectionNewsSlider
                   mode="trending"
-                  items={trendingArticles.slice(0, 6)}
+                  items={trendingArticles.slice(0, 5)}
                   displayLang={lang}
                   sectionLabel={lang === "hi" ? sec.title_hi : sec.title_en}
                   speedPerItemSec={5.5}
@@ -486,7 +486,7 @@ export default async function BilingualHomepage({
             return (
               <section
                 key={sec.id}
-                className="bg-[#080808] text-white p-4 sm:p-6 md:p-8 border-t-4 border-[#F20D18] rounded-[3px]"
+                className="nl-cv-section bg-[#0b0405] text-white p-4 sm:p-6 md:p-7 border-t-4 border-[#F20D18] rounded-[6px]"
               >
                 <BroadsheetHeading
                   title={lang === "hi" ? sec.title_hi : sec.title_en}
@@ -497,11 +497,11 @@ export default async function BilingualHomepage({
                 />
                 <SectionNewsSlider
                   mode="articles"
-                  items={sr}
+                  items={sr.slice(0, 5)}
                   displayLang={lang}
                   variant="dark"
                   sectionLabel={lang === "hi" ? sec.title_hi : sec.title_en}
-                  speedPerItemSec={6.5}
+                  speedPerItemSec={6.2}
                 />
               </section>
             );
@@ -511,7 +511,7 @@ export default async function BilingualHomepage({
             const catItems = sectionArticlesMap.get(sec.section_key) || [];
             if (catItems.length === 0) return null;
             return (
-              <section key={sec.id}>
+              <section key={sec.id} className="nl-cv-section">
                 <BroadsheetHeading
                   title={lang === "hi" ? sec.title_hi : sec.title_en}
                   href={`/${lang}/${sec.category_slug || "latest"}`}

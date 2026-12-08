@@ -190,7 +190,7 @@ export default async function ArticlePage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Primary Article Column */}
-          <article className="lg:col-span-8 bg-[#080808]/75 backdrop-blur-md border border-white/15 p-5 sm:p-8 rounded-[4px] text-white">
+          <article className="lg:col-span-8 bg-[#0c0405]/94 border border-white/12 p-5 sm:p-8 rounded-[6px] text-white">
             <AdSlot ad={topAd} />
 
             {isTranslationMissing ? (
@@ -435,7 +435,7 @@ export default async function ArticlePage({
           <aside className="lg:col-span-4 space-y-6">
             <AdSlot ad={sidebarAd} />
             {moreFromCategory.length > 0 && (
-              <div className="border border-white/15 bg-black/35 backdrop-blur-xs rounded-[4px] p-5">
+              <div className="border border-white/12 bg-[#120406]/90 rounded-[6px] p-5">
                 <h3 className="text-sm font-black uppercase tracking-wider text-white border-b-2 border-[#F20D18] pb-2 mb-4">
                   {lang === "hi" ? `${catLabel} ${dict.article.moreIn}` : `${dict.article.moreIn} ${catLabel}`}
                 </h3>

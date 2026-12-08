@@ -387,7 +387,7 @@ export function PortalHeader({
               : undefined;
             if (!cat || cat.subcategories.length === 0) return null;
             return (
-              <div className="absolute left-0 right-0 top-full bg-[#1a0204]/95 backdrop-blur-md text-white border-b-2 border-[#F20D18] shadow-2xl z-50">
+              <div className="absolute left-0 right-0 top-full bg-[#170204] text-white border-b-2 border-[#F20D18] shadow-2xl z-50">
                 <div className="max-w-7xl mx-auto px-6 py-5 grid grid-cols-12 gap-6">
                   <div className="col-span-4 border-r border-white/15 pr-6">
                     <div className="text-xs font-black uppercase tracking-wider text-[#FF2525]">
@@ -444,7 +444,7 @@ export function PortalHeader({
 
       {/* Expandable Search Strip (Desktop & Mobile) */}
       {searchOpen && (
-        <div className="border-t border-b border-white/15 bg-black/45 backdrop-blur-md px-4 py-3">
+        <div className="border-t border-b border-white/15 bg-[#120204] px-4 py-3">
           <form onSubmit={handleSearchSubmit} className="max-w-3xl mx-auto flex gap-2">
             <input
               type="search"
@@ -477,7 +477,7 @@ export function PortalHeader({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/15 bg-[#1c0204]/95 backdrop-blur-md max-h-[75vh] overflow-y-auto">
+        <div className="lg:hidden border-t border-white/15 bg-[#160204] max-h-[75vh] overflow-y-auto">
           <div className="px-4 py-3 space-y-2">
             <Link
               href={`/${lang}/local/chhattisgarh`}

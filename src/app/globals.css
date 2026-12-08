@@ -38,34 +38,42 @@ body {
 }
 
 /* Smooth Multi-Layered Animated Red Canvas */
-@keyframes nl-red-flow {
+/* GPU-Composited Animated Red Editorial Theme (Zero Page-Paint Drift) */
+@keyframes nl-red-drift {
   0% {
-    background-position: 0% 35%;
+    transform: translate3d(-2%, -1%, 0) scale(1);
   }
   50% {
-    background-position: 100% 65%;
+    transform: translate3d(2%, 1%, 0) scale(1.03);
   }
   100% {
-    background-position: 15% 100%;
+    transform: translate3d(-1%, 2%, 0) scale(1);
   }
 }
 
 .nl-animated-red-bg {
-  background-color: #7c040b;
+  position: relative;
+  isolation: isolate;
+  background-color: #6b0309;
+}
+
+.nl-animated-red-bg::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
   background-image:
-    radial-gradient(circle at 15% 20%, rgba(255, 37, 37, 0.44), transparent 52%),
-    radial-gradient(circle at 85% 78%, rgba(40, 2, 5, 0.56), transparent 56%),
-    linear-gradient(125deg, #4b0206 0%, #9b0610 28%, #d90b16 52%, #7d040b 78%, #3c0205 100%);
-  background-size: 260% 260%;
-  animation: nl-red-flow 16s ease-in-out infinite alternate;
+    radial-gradient(circle at 18% 22%, rgba(232, 24, 34, 0.52), transparent 50%),
+    radial-gradient(circle at 82% 76%, rgba(45, 2, 6, 0.72), transparent 54%),
+    linear-gradient(130deg, #4b0206 0%, #980710 48%, #5e0308 100%);
+  will-change: transform;
+  animation: nl-red-drift 20s ease-in-out infinite alternate;
 }
 
 .nl-animated-red-header {
-  background-color: #5c0308;
-  background-image: linear-gradient(115deg, rgba(35, 1, 4, 0.94) 0%, rgba(168, 8, 17, 0.9) 50%, rgba(45, 2, 5, 0.94) 100%);
-  background-size: 220% 220%;
-  animation: nl-red-flow 14s ease-in-out infinite alternate;
-  backdrop-filter: blur(10px);
+  background-color: #540207;
+  background-image: linear-gradient(90deg, #4c0206 0%, #8a070f 50%, #4c0206 100%);
 }
 
 html,
@@ -75,10 +83,17 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nl-animated-red-bg,
+  .nl-animated-red-bg::before,
   .nl-animated-red-header {
     animation: none !important;
+    transform: none !important;
   }
+}
+
+/* Defer off-screen section layout/paint for fast scrolling */
+.nl-cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 
 /* Smooth Seamless Breaking News Marquee (Right to Left) */
@@ -96,6 +111,7 @@ body {
   position: relative;
   width: 100%;
   overflow: hidden;
+  contain: layout style;
   padding-block: 4px;
 }
 

@@ -1,7 +1,10 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+
+export const PUBLIC_NEWSROOM_TAG = "newsroom-public";
 
 export function revalidateNewsroomPaths() {
   try {
+    revalidateTag(PUBLIC_NEWSROOM_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     revalidatePath("/en", "layout");
     revalidatePath("/hi", "layout");

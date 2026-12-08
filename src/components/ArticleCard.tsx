@@ -24,12 +24,14 @@ interface ArticleCardProps {
   article: PublicArticleCard;
   displayLang: Lang;
   variant?: "hero" | "standard" | "secondary-text" | "compact" | "wire" | "dark";
+  showSummary?: boolean;
 }
 
 export function ArticleCard({
   article,
   displayLang,
   variant = "standard",
+  showSummary = true,
 }: ArticleCardProps) {
   const dict = getDictionary(displayLang);
   const href = `/${displayLang}/${article.category_slug}/${encodeURIComponent(article.slug)}`;
@@ -41,8 +43,8 @@ export function ArticleCard({
 
   if (variant === "hero") {
     return (
-      <article className="group w-full h-full flex flex-col rounded-[4px] bg-black/25 backdrop-blur-xs border border-white/15 p-4 sm:p-5 hover:bg-black/35 transition-colors min-w-0">
-        <Link href={href} className="flex flex-col h-full">
+      <article className="group w-full h-full flex flex-col rounded-[6px] bg-[#120406]/90 border border-white/12 p-4 sm:p-5 hover:bg-[#190509]/95 hover:border-white/25 transition-colors min-w-0">
+        <Link href={href} prefetch={false} className="flex flex-col h-full">
           {article.featured_image_url && (
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[3px] bg-[#080808] mb-4">
               <NewsImage
@@ -89,7 +91,7 @@ export function ArticleCard({
 
   if (variant === "secondary-text") {
     return (
-      <article className="group w-full h-full flex flex-col rounded-[4px] bg-black/25 border border-white/15 p-4 hover:bg-black/35 transition-colors min-w-0">
+      <article className="group w-full h-full flex flex-col rounded-[6px] bg-[#120406]/90 border border-white/12 p-4 hover:bg-[#190509]/95 hover:border-white/25 transition-colors min-w-0">
         <Link href={href} className="flex flex-col h-full space-y-1.5">
           <div className="inline-block self-start px-2 py-0.5 bg-[#080808] text-white text-[10px] font-bold uppercase tracking-[1.3px] rounded-[2px]">
             {catLabel}
@@ -113,7 +115,7 @@ export function ArticleCard({
     const wireTime = formatWireClock(article.published_at);
     return (
       <article className="group py-3 border-b border-white/15 last:border-b-0">
-        <Link href={href} className="block space-y-1">
+        <Link href={href} prefetch={false} className="block space-y-1">
           <div className="text-[10px] font-bold uppercase tracking-[0.8px] text-[#FFD6D9]">
             {wireTime ? `${wireTime}  /  ` : ""}
             {catLabel}
@@ -131,7 +133,7 @@ export function ArticleCard({
   if (variant === "compact") {
     return (
       <article className="group py-3 border-b border-white/15 last:border-b-0">
-        <Link href={href} className="flex gap-3.5 items-start">
+        <Link href={href} prefetch={false} className="flex gap-3.5 items-start">
           {article.featured_image_url && (
             <div className="relative w-24 h-16 shrink-0 overflow-hidden rounded-[2px] bg-[#080808]">
               <NewsImage
@@ -161,8 +163,8 @@ export function ArticleCard({
   }
 
   return (
-    <article className="group w-full h-full flex flex-col rounded-[4px] bg-black/25 backdrop-blur-xs border border-white/15 p-3.5 hover:bg-black/35 text-white transition-colors min-w-0">
-      <Link href={href} className="flex flex-col h-full">
+    <article className="group w-full h-full flex flex-col rounded-[6px] bg-[#120406]/90 border border-white/12 p-3.5 hover:bg-[#190509]/95 hover:border-white/25 text-white transition-colors min-w-0">
+      <Link href={href} prefetch={false} className="flex flex-col h-full">
         {article.featured_image_url && (
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[3px] bg-neutral-900 mb-3 shrink-0">
             <NewsImage
@@ -191,7 +193,7 @@ export function ArticleCard({
         >
           {article.headline}
         </h3>
-        {article.summary && (
+        {showSummary && article.summary && (
           <p className="mt-2 text-[13px] sm:text-sm line-clamp-2 leading-relaxed text-white/85">
             {article.summary}
           </p>

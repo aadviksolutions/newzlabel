@@ -48,7 +48,7 @@ export function BreakingBar({
 
   return (
     <div
-      className="w-full bg-black/35 backdrop-blur-xs text-white border-b border-white/20 overflow-hidden select-none"
+      className="w-full bg-[#110305]/92 text-white border-b border-white/15 overflow-hidden select-none"
       role="region"
       aria-label={dict.utility.breakingLabel}
     >

@@ -1,5 +1,23 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { PUBLIC_NEWSROOM_TAG } from "./cache";
 import { dbOne, dbQuery } from "./db";
+
+type CachedQueryFn<TArgs extends unknown[], TResult> = (
+  ...args: TArgs
+) => Promise<TResult>;
+
+function cachedPublicQuery<TArgs extends unknown[], TResult>(
+  keyPrefix: string,
+  fn: CachedQueryFn<TArgs, TResult>,
+  revalidateSeconds = 60
+): CachedQueryFn<TArgs, TResult> {
+  const cached = unstable_cache(fn, [keyPrefix], {
+    tags: [PUBLIC_NEWSROOM_TAG],
+    revalidate: revalidateSeconds,
+  });
+  return cache(cached);
+}
 
 export type Lang = "en" | "hi";
 
@@ -114,7 +132,9 @@ export interface SiteConfigBundle {
   };
 }
 
-export const getSiteConfig = cache(async function getSiteConfig(): Promise<SiteConfigBundle> {
+export const getSiteConfig = cachedPublicQuery(
+  "site-config",
+  async function getSiteConfig(): Promise<SiteConfigBundle> {
   const res = await dbQuery<{ key: string; value_json: Record<string, unknown> }>(
     `SELECT key, value_json FROM site_settings WHERE key IN ('brand', 'social_links', 'seo_global', 'breaking_ticker')`
   );
@@ -155,7 +175,9 @@ export const getSiteConfig = cache(async function getSiteConfig(): Promise<SiteC
   };
 });
 
-export const getActiveCategoriesWithSubs = cache(async function getActiveCategoriesWithSubs(): Promise<PublicCategory[]> {
+export const getActiveCategoriesWithSubs = cachedPublicQuery(
+  "active-categories-subs",
+  async function getActiveCategoriesWithSubs(): Promise<PublicCategory[]> {
   const catsRes = await dbQuery<{
     id: string;
     parent_id: string | null;
@@ -208,7 +230,9 @@ export const getActiveCategoriesWithSubs = cache(async function getActiveCategor
   }));
 });
 
-export const getNavigationMenus = cache(async function getNavigationMenus() {
+export const getNavigationMenus = cachedPublicQuery(
+  "navigation-menus",
+  async function getNavigationMenus() {
   const res = await dbQuery<{
     id: string;
     menu_location: string;
@@ -277,7 +301,7 @@ const ARTICLE_CARD_SELECT = `
  * to the original published language ONLY when a translation in the requested language
  * is unavailable (never generating fake content).
  */
-export async function getPublishedArticles(options: {
+export interface PublishedArticleQueryOptions {
   lang: Lang;
   limit?: number;
   offset?: number;
@@ -295,7 +319,11 @@ export async function getPublishedArticles(options: {
   cityName?: string;
   searchQuery?: string;
   strictLanguageOnly?: boolean;
-}): Promise<PublicArticleCard[]> {
+}
+
+async function queryPublishedArticles(
+  options: PublishedArticleQueryOptions
+): Promise<PublicArticleCard[]> {
   const conditions: string[] = [];
   const params: unknown[] = [];
 
@@ -403,10 +431,48 @@ export async function getPublishedArticles(options: {
   return res.rows;
 }
 
-export const getPublishedArticleBySlug = cache(async function getPublishedArticleBySlug(
-  lang: Lang,
-  slug: string
-): Promise<PublicArticleFull | null> {
+const getCachedPublishedArticlesByKey = cachedPublicQuery(
+  "published-articles",
+  async function (serializedKey: string): Promise<PublicArticleCard[]> {
+    const parsed = JSON.parse(serializedKey) as PublishedArticleQueryOptions;
+    return queryPublishedArticles(parsed);
+  },
+  60
+);
+
+export async function getPublishedArticles(
+  options: PublishedArticleQueryOptions
+): Promise<PublicArticleCard[]> {
+  if (options.searchQuery?.trim()) {
+    return queryPublishedArticles(options);
+  }
+  const normalizedKey = JSON.stringify({
+    lang: options.lang,
+    limit: options.limit ?? 12,
+    offset: options.offset ?? 0,
+    categorySlug: options.categorySlug || "",
+    subcategorySlug: options.subcategorySlug || "",
+    citySlug: options.citySlug || "",
+    onlyBreaking: Boolean(options.onlyBreaking),
+    onlyLead: Boolean(options.onlyLead),
+    onlyTrending: Boolean(options.onlyTrending),
+    onlySpecialReport: Boolean(options.onlySpecialReport),
+    onlyExplainer: Boolean(options.onlyExplainer),
+    onlyFactCheck: Boolean(options.onlyFactCheck),
+    onlyPhotoStory: Boolean(options.onlyPhotoStory),
+    stateName: options.stateName || "",
+    cityName: options.cityName || "",
+    strictLanguageOnly: Boolean(options.strictLanguageOnly),
+  });
+  return getCachedPublishedArticlesByKey(normalizedKey);
+}
+
+export const getPublishedArticleBySlug = cachedPublicQuery(
+  "published-article-by-slug",
+  async function getPublishedArticleBySlug(
+    lang: Lang,
+    slug: string
+  ): Promise<PublicArticleFull | null> {
   const decodedSlug = decodeURIComponent(slug);
   const row = await dbOne<
     PublicArticleCard & {
@@ -523,89 +589,103 @@ export const getPublishedArticleBySlug = cache(async function getPublishedArticl
   };
 });
 
-export async function getPublishedVideos(limit = 8) {
-  const res = await dbQuery<{
-    id: string;
-    title_en: string;
-    title_hi: string;
-    slug: string;
-    description_en: string | null;
-    description_hi: string | null;
-    video_provider: string;
-    video_url: string;
-    embed_id: string | null;
-    thumbnail_url: string | null;
-    source_credit: string;
-    is_featured: boolean;
-    views_count: number;
-    published_at: string;
-    category_slug: string | null;
-    category_name_en: string | null;
-    category_name_hi: string | null;
-  }>(
-    `SELECT v.id, v.title_en, v.title_hi, v.slug, v.description_en, v.description_hi,
-            v.video_provider, v.video_url, v.embed_id, v.thumbnail_url, v.source_credit,
-            v.is_featured, v.views_count, v.published_at::text,
-            c.slug AS category_slug, c.name_en AS category_name_en, c.name_hi AS category_name_hi
-     FROM videos v
-     LEFT JOIN categories c ON c.id = v.category_id
-     WHERE v.is_published = TRUE
-     ORDER BY v.is_featured DESC, v.published_at DESC
-     LIMIT $1`,
-    [limit]
-  );
-  return res.rows;
-}
+export const getPublishedVideos = cachedPublicQuery(
+  "published-videos",
+  async function getPublishedVideos(limit = 8) {
+    const res = await dbQuery<{
+      id: string;
+      title_en: string;
+      title_hi: string;
+      slug: string;
+      description_en: string | null;
+      description_hi: string | null;
+      video_provider: string;
+      video_url: string;
+      embed_id: string | null;
+      thumbnail_url: string | null;
+      source_credit: string;
+      is_featured: boolean;
+      views_count: number;
+      published_at: string;
+      category_slug: string | null;
+      category_name_en: string | null;
+      category_name_hi: string | null;
+    }>(
+      `SELECT v.id, v.title_en, v.title_hi, v.slug, v.description_en, v.description_hi,
+              v.video_provider, v.video_url, v.embed_id, v.thumbnail_url, v.source_credit,
+              v.is_featured, v.views_count, v.published_at::text,
+              c.slug AS category_slug, c.name_en AS category_name_en, c.name_hi AS category_name_hi
+       FROM videos v
+       LEFT JOIN categories c ON c.id = v.category_id
+       WHERE v.is_published = TRUE
+       ORDER BY v.is_featured DESC, v.published_at DESC
+       LIMIT $1`,
+      [limit]
+    );
+    return res.rows;
+  },
+  60
+);
 
-export async function getActiveAdForPlacement(placement: string) {
-  return dbOne<{
-    id: string;
-    campaign_name: string;
-    placement: string;
-    ad_type: string;
-    creative_url: string | null;
-    destination_url: string | null;
-    html_snippet: string | null;
-    alt_text: string | null;
-  }>(
-    `SELECT id, campaign_name, placement, ad_type, creative_url, destination_url, html_snippet, alt_text
-     FROM advertisements
-     WHERE placement = $1
-       AND is_active = TRUE
-       AND (start_date IS NULL OR start_date <= NOW())
-       AND (end_date IS NULL OR end_date >= NOW())
-     ORDER BY priority DESC, updated_at DESC
-     LIMIT 1`,
-    [placement]
-  );
-}
+export const getActiveAdForPlacement = cachedPublicQuery(
+  "active-ad-for-placement",
+  async function getActiveAdForPlacement(placement: string) {
+    return dbOne<{
+      id: string;
+      campaign_name: string;
+      placement: string;
+      ad_type: string;
+      creative_url: string | null;
+      destination_url: string | null;
+      html_snippet: string | null;
+      alt_text: string | null;
+    }>(
+      `SELECT id, campaign_name, placement, ad_type, creative_url, destination_url, html_snippet, alt_text
+       FROM advertisements
+       WHERE placement = $1
+         AND is_active = TRUE
+         AND (start_date IS NULL OR start_date <= NOW())
+         AND (end_date IS NULL OR end_date >= NOW())
+       ORDER BY priority DESC, updated_at DESC
+       LIMIT 1`,
+      [placement]
+    );
+  },
+  60
+);
 
-export const getHomepageSectionsConfig = cache(async function getHomepageSectionsConfig() {
-  const res = await dbQuery<{
-    id: string;
-    section_key: string;
-    title_en: string;
-    title_hi: string;
-    section_type: string;
-    category_id: string | null;
-    category_slug: string | null;
-    layout_variant: string;
-    max_items: number;
-    display_order: number;
-    is_enabled: boolean;
-  }>(
-    `SELECT hs.id, hs.section_key, hs.title_en, hs.title_hi, hs.section_type,
-            hs.category_id, c.slug AS category_slug, hs.layout_variant,
-            hs.max_items, hs.display_order, hs.is_enabled
-     FROM homepage_sections hs
-     LEFT JOIN categories c ON c.id = hs.category_id
-     WHERE hs.is_enabled = TRUE
-     ORDER BY hs.display_order ASC`
-  );
-  return res.rows;
-});
+export const getHomepageSectionsConfig = cachedPublicQuery(
+  "homepage-sections-config",
+  async function getHomepageSectionsConfig() {
+    const res = await dbQuery<{
+      id: string;
+      section_key: string;
+      title_en: string;
+      title_hi: string;
+      section_type: string;
+      category_id: string | null;
+      category_slug: string | null;
+      layout_variant: string;
+      max_items: number;
+      display_order: number;
+      is_enabled: boolean;
+    }>(
+      `SELECT hs.id, hs.section_key, hs.title_en, hs.title_hi, hs.section_type,
+              hs.category_id, c.slug AS category_slug, hs.layout_variant,
+              hs.max_items, hs.display_order, hs.is_enabled
+       FROM homepage_sections hs
+       LEFT JOIN categories c ON c.id = hs.category_id
+       WHERE hs.is_enabled = TRUE
+       ORDER BY hs.display_order ASC`
+    );
+    return res.rows;
+  },
+  60
+);
 
-export const getStaticPageBySlug = cache(async function getStaticPageBySlug(slug: string) {
+export const getStaticPageBySlug = cachedPublicQuery(
+  "static-page-by-slug",
+  async function getStaticPageBySlug(slug: string) {
   return dbOne<{
     id: string;
     slug: string;
@@ -636,10 +716,12 @@ export interface BreakingTickerItem {
   priority: number;
 }
 
-export const getActiveBreakingTickerItems = cache(async function getActiveBreakingTickerItems(
-  lang: Lang,
-  limit = 12
-): Promise<BreakingTickerItem[]> {
+export const getActiveBreakingTickerItems = cachedPublicQuery(
+  "active-breaking-ticker",
+  async function getActiveBreakingTickerItems(
+    lang: Lang,
+    limit: number = 12
+  ): Promise<BreakingTickerItem[]> {
   const siteCfg = await getSiteConfig();
   const maxItems = Math.min(siteCfg.breaking_ticker.max_items || limit, limit);
   const includeEditorialPriority = siteCfg.breaking_ticker.include_editorial_priority;
@@ -745,11 +827,13 @@ export const getActiveBreakingTickerItems = cache(async function getActiveBreaki
   return items.slice(0, maxItems);
 });
 
-export const getAdjacentArticles = cache(async function getAdjacentArticles(
-  lang: Lang,
-  publishedAt: string,
-  excludeId: string
-) {
+export const getAdjacentArticles = cachedPublicQuery(
+  "adjacent-articles",
+  async function getAdjacentArticles(
+    lang: Lang,
+    publishedAt: string,
+    excludeId: string
+  ) {
   const [prev, next] = await Promise.all([
     dbOne<{ slug: string; headline: string; category_slug: string }>(
       `SELECT t.slug, t.headline, COALESCE(c.slug, 'latest') AS category_slug

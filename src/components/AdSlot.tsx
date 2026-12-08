@@ -55,7 +55,7 @@ export function AdSlot({ ad }: AdSlotProps) {
   }
 
   return (
-    <div className="my-4 w-full flex flex-col items-center justify-center border border-white/15 bg-black/25 backdrop-blur-xs rounded-[3px] p-3">
+    <div className="my-4 w-full flex flex-col items-center justify-center border border-white/12 bg-[#120406]/88 rounded-[6px] p-3">
       <span className="text-[10px] uppercase tracking-widest text-white/75 mb-1.5">
         Advertisement
       </span>

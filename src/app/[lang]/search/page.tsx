@@ -125,7 +125,7 @@ export default async function SearchPage({
 
         <form
           method="GET"
-          className="bg-black/35 backdrop-blur-xs border border-white/20 p-5 rounded-[4px] space-y-4 mb-8"
+          className="bg-[#120406]/90 border border-white/15 p-5 rounded-[6px] space-y-4 mb-8"
         >
           <div className="flex gap-2">
             <input

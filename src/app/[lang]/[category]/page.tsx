@@ -155,7 +155,7 @@ export default async function CategoryPage({
           <aside className="lg:col-span-3 space-y-6">
             <AdSlot ad={sidebarAd} />
             {trending.length > 0 && (
-              <div className="border border-white/15 bg-black/30 backdrop-blur-xs rounded-[4px] p-4">
+              <div className="border border-white/12 bg-[#120406]/90 rounded-[6px] p-4">
                 <h3 className="text-sm font-black uppercase tracking-wider text-white border-b border-white/25 pb-2 mb-3">
                   {dict.category.trendingTitle}
                 </h3>
