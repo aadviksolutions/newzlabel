@@ -55,14 +55,14 @@ export function BreakingBar({
       <div className="max-w-7xl mx-auto px-3 sm:px-4 flex items-center h-10 sm:h-11 gap-3">
         {/* Fixed Left Label with LIVE pulse */}
         <div className="shrink-0 inline-flex items-center gap-2 bg-[#080808] text-white px-2.5 sm:px-3 py-1 rounded-sm border border-white/15 shadow-sm">
-          <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-[#FF2525]">
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#FF2525]">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF2525] opacity-80" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F20D18]" />
             </span>
             {dict.utility.breakingLive}
           </span>
-          <span className="text-[11px] font-black uppercase tracking-widest whitespace-nowrap">
+          <span className="text-[10.5px] font-semibold uppercase tracking-wider whitespace-nowrap">
             {dict.utility.breakingLabel}
           </span>
         </div>
@@ -79,7 +79,7 @@ export function BreakingBar({
           title={lang === "hi" ? "रोकने के लिए होवर या दबाकर रखें" : "Hover or press-and-hold to pause"}
         >
           <div
-            className={`nl-ticker-track text-xs sm:text-sm font-bold tracking-tight ${
+            className={`nl-ticker-track text-xs sm:text-[13px] font-medium ${
               paused ? "is-paused" : ""
             }`}
             style={{ "--ticker-duration": `${durationSec}s` } as CSSProperties}

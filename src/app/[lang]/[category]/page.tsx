@@ -92,7 +92,7 @@ export default async function CategoryPage({
             </Link>{" "}
             / <span className="text-white">{catName}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-white">{catName}</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold text-white">{catName}</h1>
           {catDesc && <p className="text-sm text-white/80 mt-1.5 max-w-2xl">{catDesc}</p>}
 
           {currentCat.subcategories.length > 0 && (

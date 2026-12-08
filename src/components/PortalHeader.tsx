@@ -334,10 +334,10 @@ export function PortalHeader({
                   >
                     <Link
                       href={targetHref}
-                      className={`inline-flex items-center gap-1 py-3.5 text-[14px] whitespace-nowrap transition-colors border-b-2 ${
+                      className={`inline-flex items-center gap-1 py-3 text-[13px] whitespace-nowrap transition-colors border-b-2 ${
                         isActive
-                          ? "border-white text-white font-bold"
-                          : "border-transparent text-white/90 font-medium hover:text-white hover:border-white/50"
+                          ? "border-white text-white font-semibold"
+                          : "border-transparent text-white/90 font-normal hover:text-white hover:border-white/50"
                       }`}
                     >
                       <span>{lang === "hi" ? item.label_hi : item.label_en}</span>
@@ -362,7 +362,7 @@ export function PortalHeader({
 
               <Link
                 href={`/${lang}/local/chhattisgarh`}
-                className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-white/25 bg-black/25 hover:bg-[#080808] text-[12px] font-bold text-white rounded-[3px] transition-colors"
+                className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-white/25 bg-black/25 hover:bg-[#080808] text-xs font-medium text-white rounded-[3px] transition-colors"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF2525]" />
                 {dict.utility.chhattisgarhDesk}
@@ -370,7 +370,7 @@ export function PortalHeader({
 
               <Link
                 href={`/${lang}#newsletter`}
-                className="inline-flex items-center px-3.5 py-2 bg-[#080808] hover:bg-neutral-900 border border-white/20 text-white text-[13px] font-bold rounded-[3px] transition-colors"
+                className="inline-flex items-center px-3 py-1.5 bg-[#080808] hover:bg-neutral-900 border border-white/20 text-white text-xs font-semibold rounded-[3px] transition-colors"
               >
                 {dict.utility.subscribeBtn}
               </Link>

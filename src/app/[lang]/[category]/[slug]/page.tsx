@@ -243,12 +243,12 @@ export default async function ArticlePage({
                   )}
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-black text-white leading-[1.16] tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-semibold text-white leading-[1.28]">
                   {article.headline}
                 </h1>
 
                 {article.subheadline && (
-                  <p className="mt-3 text-lg sm:text-xl text-neutral-300 font-medium leading-snug">
+                  <p className="mt-2.5 text-base sm:text-lg text-neutral-300 font-normal leading-relaxed">
                     {article.subheadline}
                   </p>
                 )}

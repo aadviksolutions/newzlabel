@@ -46,11 +46,7 @@ export function NewsletterBand({ lang }: { lang: Lang }) {
           <div className="text-[10px] font-bold uppercase tracking-[1.7px] text-[#FF2525]">
             {dict.home.newsletterKicker}
           </div>
-          <h2
-            className={`text-3xl sm:text-[38px] font-bold leading-tight text-white ${
-              lang === "en" ? "font-serif tracking-tight" : ""
-            }`}
-          >
+          <h2 className="text-xl sm:text-2xl font-semibold leading-snug text-white">
             {dict.home.newsletterHeadline}
           </h2>
           <p className="text-sm text-neutral-300 leading-relaxed">

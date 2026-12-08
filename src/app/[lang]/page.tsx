@@ -78,13 +78,13 @@ function BroadsheetHeading({
   dark?: boolean;
 }) {
   return (
-    <div className="mb-5">
-      <div className="flex items-end justify-between gap-4 pb-3">
-        <div className="flex items-center gap-3">
-          <span className="w-2 h-7 bg-[#080808] border border-white/30 inline-block rounded-[2px] shrink-0" />
+    <div className="mb-4">
+      <div className="flex items-end justify-between gap-4 pb-2.5">
+        <div className="flex items-center gap-2.5">
+          <span className="w-1.5 h-5 bg-[#080808] border border-white/30 inline-block rounded-[2px] shrink-0" />
           <h2
-            className={`text-2xl sm:text-[34px] font-bold leading-tight text-white ${
-              lang === "en" ? "font-serif tracking-tight" : ""
+            className={`text-lg sm:text-[22px] font-semibold text-white ${
+              lang === "hi" ? "leading-relaxed" : "leading-snug"
             }`}
           >
             {title}
@@ -93,12 +93,12 @@ function BroadsheetHeading({
         {href ? (
           <Link
             href={href}
-            className="text-xs sm:text-[13px] font-bold whitespace-nowrap text-white/95 hover:text-[#FFE0E2] hover:underline transition-colors"
+            className="text-xs font-medium whitespace-nowrap text-white/90 hover:text-[#FFE0E2] hover:underline transition-colors"
           >
             {rightLabel}
           </Link>
         ) : (
-          <span className="text-[11px] font-bold uppercase tracking-[1.5px] whitespace-nowrap text-white/80">
+          <span className="text-[11px] font-medium uppercase tracking-[1.2px] whitespace-nowrap text-white/75">
             {rightLabel}
           </span>
         )}
@@ -320,7 +320,7 @@ export default async function BilingualHomepage({
             {/* THE NEWS WIRE Right Column */}
             <div className="lg:col-span-3 flex flex-col gap-5 min-w-0">
               <aside className="flex-1 flex flex-col justify-between bg-[#120406]/92 border-t-2 border-white/80 border-x border-b border-white/12 rounded-[6px] p-4 sm:p-5">
-                <div className="text-[11px] font-black uppercase tracking-[1.7px] text-white pb-3 border-b border-white/20 shrink-0">
+                <div className="text-[11px] font-semibold uppercase tracking-[1.4px] text-white/95 pb-2.5 border-b border-white/20 shrink-0">
                   {dict.home.newsWireTitle}
                 </div>
 
@@ -339,7 +339,7 @@ export default async function BilingualHomepage({
                 <div className="mt-auto pt-3 border-t border-white/20 shrink-0">
                   <Link
                     href={`/${lang}/latest`}
-                    className="inline-flex items-center text-xs font-bold text-white hover:text-[#FFE0E2] hover:underline transition-colors"
+                    className="inline-flex items-center text-xs font-medium text-white/90 hover:text-[#FFE0E2] hover:underline transition-colors"
                   >
                     {dict.home.allUpdates}
                   </Link>

@@ -28,10 +28,14 @@ html {
 @layer base {
   body {
     font-family: var(--font-noto-sans), var(--font-mukta), 'Noto Sans', 'Mukta', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
     color: #ffffff;
     background-color: #7c040b;
-    line-height: 1.55;
+    line-height: 1.58;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
@@ -39,11 +43,13 @@ html {
   h3,
   h4 {
     font-family: var(--font-noto-sans), var(--font-mukta), 'Noto Sans', 'Mukta', sans-serif;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   button {
     font-family: var(--font-inter), var(--font-mukta), 'Inter', 'Mukta', sans-serif;
+    font-weight: 500;
   }
 }
 
@@ -125,82 +131,50 @@ body {
   }
 }
 
-/* Smooth Seamless Right-to-Left Section News Sliders */
+/* Smooth Interactive Right-to-Left Section News Sliders (Auto + Touch Swipe) */
 .nl-section-slider-wrapper {
   position: relative;
   width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   contain: layout style;
   padding-block: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+
+.nl-section-slider-wrapper::-webkit-scrollbar {
+  display: none;
 }
 
 .nl-section-slider-track {
   display: flex;
   align-items: stretch;
   width: max-content;
-  will-change: transform;
-  animation: nl-ticker-scroll var(--nl-slider-duration, 46s) linear infinite;
 }
 
-.nl-section-slider-wrapper:hover .nl-section-slider-track,
-.nl-section-slider-wrapper:focus-within .nl-section-slider-track,
-.nl-section-slider-track.is-paused {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nl-section-slider-wrapper {
-    overflow-x: auto;
-    scrollbar-width: thin;
-  }
-
-  .nl-section-slider-track {
-    animation: none !important;
-    transform: none !important;
-  }
-}
-
-/* Smooth Seamless Bottom-to-Top THE NEWS WIRE Vertical Scroll */
-@keyframes nl-wire-vertical-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, -50%, 0);
-  }
-}
-
+/* Smooth Interactive Bottom-to-Top THE NEWS WIRE Vertical Scroll (Auto + Touch Swipe) */
 .nl-wire-scroll-wrapper {
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   contain: layout style;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
+.nl-wire-scroll-wrapper::-webkit-scrollbar {
+  display: none;
 }
 
 .nl-wire-scroll-track {
   display: flex;
   flex-direction: column;
-  will-change: transform;
-  animation: nl-wire-vertical-scroll var(--nl-wire-duration, 26s) linear infinite;
-}
-
-.nl-wire-scroll-wrapper:hover .nl-wire-scroll-track,
-.nl-wire-scroll-wrapper:focus-within .nl-wire-scroll-track,
-.nl-wire-scroll-track.is-paused {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nl-wire-scroll-wrapper {
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-
-  .nl-wire-scroll-track {
-    animation: none !important;
-    transform: none !important;
-  }
 }
 
 .nl-ticker-wrapper {
@@ -236,30 +210,31 @@ body {
 .article-content,
 .nl-prose {
   font-family: var(--font-noto-serif), var(--font-mukta), 'Noto Serif', 'Mukta', serif;
-  font-size: 1.075rem;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.92);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .nl-prose p {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
 }
 
 .nl-prose h2 {
-  font-size: 1.45rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 600;
   color: #ffffff;
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  line-height: 1.3;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.35;
 }
 
 .nl-prose h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.08rem;
+  font-weight: 600;
   color: #ffffff;
-  margin-top: 1.5rem;
-  margin-bottom: 0.6rem;
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
 }
 
 .nl-prose blockquote {

@@ -59,10 +59,10 @@ function buildFilledSequence<T>(items: T[], minItems = 5): Array<{ item: T; orig
 }
 
 const SLIDE_SLOT_CLASS =
-  "shrink-0 w-[262px] sm:w-[292px] md:w-[306px] lg:w-[314px] pr-4 flex";
+  "shrink-0 w-[248px] sm:w-[276px] md:w-[292px] lg:w-[300px] pr-4 flex";
 
 const SLIDE_TRENDING_SLOT_CLASS =
-  "shrink-0 w-[238px] sm:w-[258px] md:w-[270px] pr-4 flex";
+  "shrink-0 w-[228px] sm:w-[248px] md:w-[260px] pr-4 flex";
 
 function renderSlidesForProps(props: SectionNewsSliderProps, copyIdx: 0 | 1): ReactNode {
   if (props.mode === "articles") {
@@ -90,18 +90,14 @@ function renderSlidesForProps(props: SectionNewsSliderProps, copyIdx: 0 | 1): Re
           className="w-full h-full flex flex-col justify-between p-4 bg-[#120406]/90 border-t-2 border-white/75 border-x border-b border-white/12 hover:bg-[#1a0509]/95 hover:border-white/30 transition-colors group rounded-[6px]"
         >
           <div>
-            <span className="inline-block px-2 py-0.5 bg-[#080808] text-white text-[11px] font-black rounded-[3px] mb-2.5 border border-white/20">
+            <span className="inline-block px-2 py-0.5 bg-[#080808] text-white text-[10.5px] font-semibold rounded-[3px] mb-2 border border-white/20">
               0{originalIdx + 1}
             </span>
-            <h3
-              className={`text-sm font-bold text-white group-hover:text-[#FFE0E2] line-clamp-3 leading-snug ${
-                props.displayLang === "en" ? "font-serif" : ""
-              }`}
-            >
+            <h3 className="text-[13.5px] font-medium text-white group-hover:text-[#FFE0E2] line-clamp-3 leading-snug">
               {item.headline}
             </h3>
           </div>
-          <span className="mt-3 pt-2 border-t border-white/12 text-[10px] font-bold uppercase tracking-[1px] text-white/75">
+          <span className="mt-3 pt-2 border-t border-white/12 text-[10px] font-medium uppercase tracking-wider text-white/70">
             {props.displayLang === "hi" ? item.category_name_hi : item.category_name_en}
           </span>
         </Link>
@@ -143,7 +139,7 @@ function renderSlidesForProps(props: SectionNewsSliderProps, copyIdx: 0 | 1): Re
             </span>
           </span>
         </div>
-        <h3 className="text-sm font-bold text-white group-hover:text-[#FFE0E2] line-clamp-2 leading-snug">
+        <h3 className="text-[13.5px] sm:text-sm font-medium text-white group-hover:text-[#FFE0E2] line-clamp-2 leading-snug">
           {props.displayLang === "hi" ? item.title_hi : item.title_en}
         </h3>
       </Link>
