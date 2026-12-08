@@ -53,7 +53,7 @@ export default async function StaticInfoPage({
             <h1 className="text-3xl sm:text-4xl font-black text-white mt-1">{title}</h1>
           </div>
 
-          <div className="nl-prose" dangerouslySetInnerHTML={{ __html: content }} />
+          <div className="article-content nl-prose" dangerouslySetInnerHTML={{ __html: content }} />
 
           {slug === "contact-us" && <ContactFormClient lang={lang} />}
         </div>

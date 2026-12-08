@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Noto_Sans_Devanagari, Newsreader } from "next/font/google";
+import { Inter, Mukta, Noto_Sans, Noto_Serif } from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans-en",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const notoDevanagari = Noto_Sans_Devanagari({
+const mukta = Mukta({
   subsets: ["devanagari", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans-hi",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mukta",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const notoSans = Noto_Sans({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-noto-sans",
+  display: "swap",
+});
+
+const notoSerif = Noto_Serif({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-serif-editorial",
+  variable: "--font-noto-serif",
   display: "swap",
 });
 
@@ -50,7 +55,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${plusJakarta.variable} ${notoDevanagari.variable} ${newsreader.variable} h-full antialiased`}
+      className={`${inter.variable} ${mukta.variable} ${notoSans.variable} ${notoSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full nl-animated-red-bg text-white flex flex-col selection:bg-[#080808] selection:text-white">
         {children}

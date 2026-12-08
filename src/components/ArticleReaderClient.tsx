@@ -226,7 +226,7 @@ export function ArticleReaderClient({
 
       {/* Article HTML Body */}
       <div
-        className={`nl-prose ${sizeClass}`}
+        className={`article-content nl-prose ${sizeClass}`}
         dangerouslySetInnerHTML={{ __html: contentHtml }}
       />
 

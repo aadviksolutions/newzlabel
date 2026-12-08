@@ -16,25 +16,44 @@
   --color-brand-black: var(--nl-black);
   --color-brand-light: var(--nl-bg-light);
   --color-brand-grey: var(--nl-grey);
-  --font-sans: var(--font-sans-en), var(--font-sans-hi), system-ui, -apple-system, sans-serif;
-  --font-hindi: var(--font-sans-hi), var(--font-sans-en), system-ui, sans-serif;
-  --font-serif: var(--font-serif-editorial), Georgia, serif;
+  --font-sans: var(--font-noto-sans), var(--font-mukta), 'Noto Sans', 'Mukta', sans-serif;
+  --font-hindi: var(--font-mukta), var(--font-noto-sans), 'Mukta', 'Noto Sans', sans-serif;
+  --font-serif: var(--font-noto-serif), var(--font-mukta), 'Noto Serif', 'Mukta', serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: var(--font-sans-en), var(--font-sans-hi), system-ui, -apple-system, sans-serif;
-  color: #ffffff;
-  background-color: #7c040b;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  body {
+    font-family: var(--font-noto-sans), var(--font-mukta), 'Noto Sans', 'Mukta', sans-serif;
+    color: #ffffff;
+    background-color: #7c040b;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-noto-sans), var(--font-mukta), 'Noto Sans', 'Mukta', sans-serif;
+    font-weight: 700;
+  }
+
+  button {
+    font-family: var(--font-inter), var(--font-mukta), 'Inter', 'Mukta', sans-serif;
+  }
 }
 
 .lang-hi {
-  font-family: var(--font-sans-hi), var(--font-sans-en), system-ui, sans-serif;
+  font-family: var(--font-noto-sans), var(--font-mukta), 'Noto Sans', 'Mukta', sans-serif;
+}
+
+.navigation,
+.ticker {
+  font-family: var(--font-inter), var(--font-mukta), 'Inter', 'Mukta', sans-serif;
 }
 
 /* Smooth Multi-Layered Animated Red Canvas */
@@ -171,7 +190,9 @@ body {
 }
 
 /* Editorial Article Body Typography */
+.article-content,
 .nl-prose {
+  font-family: var(--font-noto-serif), var(--font-mukta), 'Noto Serif', 'Mukta', serif;
   font-size: 1.075rem;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.92);

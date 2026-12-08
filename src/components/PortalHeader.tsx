@@ -118,7 +118,7 @@ export function PortalHeader({
       </a>
 
       {/* Top Dark Utility Strip (scrolls with page like a broadsheet) */}
-      <div className="bg-[#080808] text-white border-b border-neutral-800">
+      <div className="navigation bg-[#080808] text-white border-b border-neutral-800">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 min-h-10 py-1.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-4 min-w-0">
             <span className="text-[11px] font-bold uppercase tracking-[1.4px] text-neutral-100 truncate hidden sm:inline">
@@ -269,7 +269,7 @@ export function PortalHeader({
       </div>
 
       {/* Sticky Header: Compact Mobile Masthead (<lg) + Desktop Section Nav (lg+) + Breaking Bar */}
-      <header className="w-full nl-animated-red-header sticky top-0 z-40 shadow-md border-b border-white/15">
+      <header className="navigation w-full nl-animated-red-header sticky top-0 z-40 shadow-md border-b border-white/15">
         <div className="lg:hidden max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 border-b border-white/15">
           <button
             type="button"
@@ -311,7 +311,7 @@ export function PortalHeader({
 
       {/* Desktop Broadsheet Rule-Framed Section Navigation + Reader Actions */}
       <nav
-        className="hidden lg:block relative"
+        className="navigation hidden lg:block relative"
         onMouseLeave={() => setActiveMegaId(null)}
         aria-label="Primary sections"
       >
