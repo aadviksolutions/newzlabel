@@ -38,7 +38,7 @@ Do **not** rely on an open browser tab to run hourly ingestion. Run either:
    ```
    This runs `scripts/cron-worker.ts` using `node-cron` (`0 * * * *` hourly RSS ingestion + `* * * * *` scheduled article publisher).
 2. **Serverless Cron (Vercel / GitHub Actions)**:
-   `vercel.json` is preconfigured for `/api/cron/ingest` (`0 * * * *`) and `/api/cron/publish-scheduled` (`*/5 * * * *`). Set `CRON_SECRET` in Vercel Environment Variables.
+   `vercel.json` configures daily Vercel Hobby-compatible schedules for `/api/cron/ingest` (`0 0 * * *`) and `/api/cron/publish-scheduled` (`30 0 * * *`). Set `CRON_SECRET` in Vercel Environment Variables (and use `npm run worker` or an external scheduler if you want hourly/5-minute triggers without Vercel Pro).
 
 ## 4. Production Build & Start
 
